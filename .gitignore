@@ -1,0 +1,114 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Python
+*.pyc
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.pem
+*.key
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Logs
+*.log
+logs/
+*.log.*
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# User uploads and outputs
+uploads/
+outputs/
+temp/
+tmp/
+
+# Model checkpoints and weights
+*.pth
+*.pt
+*.ckpt
+checkpoints/
+models/
+
+# Sensitive data and proprietary files
+schemas/
+information/
+prompts/
+
+# Sensitive data files
+*.xlsx
+*.csv
+*.pdf
+!demo_*.xlsx
+!demo_*.csv
+company_qa.xlsx
+glossary.xlsx
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Documentation builds
+docs/_build/
+site/
+
+# MacOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Backup files
+*.bak
+*.backup
+*~.nib
+
+# Compressed files
+*.zip
+*.tar.gz
+*.rar
