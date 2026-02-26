@@ -158,6 +158,8 @@ python -m streamlit run app.py --server.sslCertFile=cert.pem --server.sslKeyFile
 - 上下文感知回應
 - 文件參考支援
 
+
+
 ---
 
 ### 2. 🗄️ 資料庫查詢模式
@@ -311,6 +313,30 @@ Excel 檔案包含：
 
 ---
 
+### RAG 範例
+
+事先在 `company_info.xlsx` 加入以下資料
+| Q | A |
+|----------------|----------------|
+| 莊佳樺的履歷 | <履歷內容>|
+
+
+<table>
+<tr>
+<td width="50%">
+<img src="./mdpng/rag_ex1.png" alt="RAG 範例"/>
+<p align="center"><b>RAG 範例</b></p>
+</td>
+
+<td width="50%">
+<img src="./mdpng/rag_ex2.png" alt="RAG 範例"/>
+<p align="center"><b>RAG 範例</b></p>
+</td>
+</tr>
+</table>
+
+---
+
 ## 🗂️ 專案結構
 
 ```
@@ -337,11 +363,11 @@ agent/
     │   └── syntax_example.md        # SQL 語法參考
     │
     ├── prompts/                      # LLM 提示詞（不包含在儲存庫）
-    │   ├── smart_sql_generator.md   # 資料庫查詢提示詞
+    │   ├── smart_sql_generator.md    # 資料庫查詢提示詞
     │   ├── general_analysis_stream.md
     │   ├── report_analysis_stream.md
     │   ├── generate_chart.md
-    │   └── ...                      #（共 8 個提示詞檔案）
+    │   └── ...                       #（共 8 個提示詞檔案）
     │
     ├── schemas/                      # 資料庫 Schema（不包含在儲存庫）
     │   ├── db1/schema.json
@@ -350,11 +376,9 @@ agent/
     │
     ├── .env.example                  # 環境變數範本
     ├── .gitignore                    # Git 忽略規則
-    ├── README.md                     # 專案說明（英文版）
-    ├── README.zh-TW.md              # 專案說明（中文版）
-    ├── requirements.txt              # Python 依賴套件
-    ├── check_env.py                  # 設定驗證腳本
-    │
+    ├── README_en.md                  # 專案說明（英文版）
+    ├── README.md                     # 專案說明（中文版）
+    ├── requirements.txt              # Python 依賴套件 
     └── demo_input.xlsx               # 範例工時表數據
 ```
 

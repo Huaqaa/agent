@@ -310,6 +310,27 @@ Reference Demo Files:
 </table>
 
 ---
+### RAG Example
+
+Add the following data beforehand in `company_info.xlsx`
+| Q | A |
+|----------------|----------------|
+| Zhuang Jia Hua's resume | <resume content>|
+
+<table>
+<tr>
+<td width="50%">
+<img src="./mdpng/rag_ex1.png" alt="RAG Example"/>
+<p align="center"><b>RAG Example</b></p>
+</td>
+
+<td width="50%">
+<img src="./mdpng/rag_ex2.png" alt="RAG Example"/>
+<p align="center"><b>RAG Example</b></p>
+</td>
+</tr>
+</table>
+
 
 ## 🗂️ Project Structure
 
@@ -350,11 +371,9 @@ agent/
     │
     ├── .env.example                  # Environment variables template
     ├── .gitignore                    # Git ignore rules
-    ├── README.md                     # Project description (English version)
-    ├── README.zh-TW.md              # Project description (Chinese version)
+    ├── README_en.md                  # Project description (English version)
+    ├── README.md                     # Project description (Chinese version)
     ├── requirements.txt              # Python dependencies
-    ├── check_env.py                  # Config validation script
-    │
     └── demo_input.xlsx               # Sample timesheet data
 ```
 
