@@ -669,8 +669,8 @@ def handle_company_info(user_q: str, model_name: str) -> Generator[str, None, No
     - **禁止在回答文字中提到「請參考附件」等語句**。
     4. **排版輸出 (Markdown)**
     - **標題：** 使用 `#####` 區分不同分析段落，例如:
-    - `##### SF120R 產能概況`
-    - `##### SF122R 投入人力分析`
+    - `##### 產能概況`
+    - `##### 投入人力分析`
     - `##### 綜合比較與結論`
     - **重點：** 關鍵發現請用**粗體**標示。
     - **表格：** 若數據量適中，請將 JSON 中的 List 轉換為 Markdown 表格以便閱讀。
@@ -723,21 +723,20 @@ def handle_company_info(user_q: str, model_name: str) -> Generator[str, None, No
     
     full_answer = "".join(full_answer_chunks)
     file_tags = re.findall(r'<SEND_FILE:([^>]+)>', full_answer)
-    clean_answer = re.sub(r'<SEND_FILE:[^>]+>', '', full_answer).strip()
 
-    if not any(kw in user_q for kw in ["加班", "補休", "申請表", "overtime"]):
-        filtered_tags = []
-        for t in file_tags:
-            if t.lower().startswith("overtime"):
-                logger.warning(f"[RAG] 移除和問題無關的檔案標籤: {t}")
-                continue
-            filtered_tags.append(t)
-        file_tags = filtered_tags
+    filtered_tags = []
+    for t in file_tags:
+        t = t.strip()
+        if t not in FILES_REGISTRY:
+            logger.warning(f"[RAG] 過濾不在白名單中的檔案標籤: {t}")
+            continue
+        filtered_tags.append(t)
+    file_tags = filtered_tags
 
-    if clean_answer:
+    if full_answer:
         chunk_size = 64
-        for i in range(0, len(clean_answer), chunk_size):
-            yield clean_answer[i: i+chunk_size]
+        for i in range(0, len(full_answer), chunk_size):
+            yield full_answer[i: i+chunk_size]
     else:
         yield "（詳見下方檔案）\n"
 
